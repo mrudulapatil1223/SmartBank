@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartBank execution dashboard</title><style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#102c2b;background:#f3f6f3}
+body{margin:0}header{background:#102c2b;color:white;padding:2rem max(5vw,1rem)}
+h1{margin:0;font-size:clamp(1.6rem,4vw,2.7rem)}h2{margin:0 0 1rem}p{margin:.45rem 0}
+main{width:min(1400px,92vw);margin:2rem auto}.cards,.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem}
+.card,section{background:white;border:1px solid #d5ded8;border-radius:.75rem;padding:1rem}
+.card strong{display:block;font-size:1.6rem}.card span{color:#405e56}section{margin-top:1rem}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-bottom:1px solid #d5ded8;padding:.55rem;vertical-align:top}
+th{background:#e3eee8}td:first-child{white-space:nowrap}
+.Passed{color:#006344}.Failed{color:#a62034}.Skipped,.Incomplete{color:#785400}
+meter{width:100%;height:1.2rem}img{display:block;max-width:min(100%,1000px);margin:.75rem 0}
+summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}.meta{color:#c9e5d8}
+</style></head><body><header>
+<h1>SmartBank – Intelligent Banking Automation Framework</h1><p>Mrudula Patil</p><p class=meta>SmartBank regression · 2026-12-10 12:51:34 IST · 38816 ms</p><p class=meta>Windows 11 / Java 17 / 127.0.0.1:8081 · chrome 154.0.8037.93 (headless)</p></header><main><div class=cards><div class=card><span>Execution status</span><strong>Passed</strong></div><div class=card><span>Total tests</span><strong>40</strong></div><div class=card><span>Passed</span><strong>40</strong></div><div class=card><span>Failed</span><strong>0</strong></div><div class=card><span>Skipped</span><strong>0</strong></div><div class=card><span>Pass percentage</span><strong>100.0%</strong></div></div><section><h2>Coverage by layer</h2><div class=charts><div><strong>UI</strong><br><meter aria-label="UI tests passed" max=28 value=28></meter><p>28 / 28 passed</p></div><div><strong>API</strong><br><meter aria-label="API tests passed" max=8 value=8></meter><p>8 / 8 passed</p></div><div><strong>DB</strong><br><meter aria-label="DB tests passed" max=2 value=2></meter><p>2 / 2 passed</p></div><div><strong>INT</strong><br><meter aria-label="INT tests passed" max=2 value=2></meter><p>2 / 2 passed</p></div></div></section><section><h2>Test results</h2><div class=table><table><thead><tr><th>Case</th><th>Scenario</th><th>Status</th><th>Duration (ms)</th><th>Evidence</th></tr></thead><tbody><tr><td>SB-API-001</td><td>Customer creation and authenticated session</td><td class=Passed>Passed</td><td>533</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=116
+layer=API method=POST path=/session status=200 ms=104
+layer=API method=POST path=/session status=200 ms=106
+layer=API method=DELETE path=/session status=204 ms=0
+layer=API method=GET path=/session status=401 ms=4</pre></details></td></tr><tr><td>SB-API-002</td><td>Account creation and retrieval</td><td class=Passed>Passed</td><td>744</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=144
+layer=API method=POST path=/session status=200 ms=124
+layer=API method=POST path=/accounts status=201 ms=13
+layer=API method=GET path=/accounts/224 status=200 ms=0</pre></details></td></tr><tr><td>SB-API-003</td><td>Transfer receipt and transaction history</td><td class=Passed>Passed</td><td>687</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=115
+layer=API method=POST path=/session status=200 ms=109
+layer=API method=POST path=/customers status=201 ms=110
+layer=API method=POST path=/session status=200 ms=111
+layer=API method=POST path=/accounts status=201 ms=9
+layer=API method=POST path=/accounts status=201 ms=3
+layer=API method=POST path=/accounts/230/deposits status=201 ms=17
+layer=API method=POST path=/accounts/231/deposits status=201 ms=0
+layer=API method=POST path=/transfers status=201 ms=18
+layer=API method=GET path=/accounts/231/transactions status=200 ms=6
+layer=API method=GET path=/accounts/231/transactions/bbe1940a-54e1-4fa2-9e7e-09a9d35cfd86 status=200 ms=13</pre></details></td></tr><tr><td>SB-API-004</td><td>Invalid authentication and missing session</td><td class=Passed>Passed</td><td>27</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/session status=401 ms=10
+layer=API method=GET path=/accounts status=401 ms=5</pre></details></td></tr><tr><td>SB-API-005</td><td>Malformed and incomplete transfer payloads</td><td class=Passed>Passed</td><td>259</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=100
+layer=API method=POST path=/session status=200 ms=107
+layer=API method=POST path=/transfers status=400 ms=1
+layer=API method=POST path=/transfers status=400 ms=0</pre></details></td></tr><tr><td>SB-API-006</td><td>Unknown account</td><td class=Passed>Passed</td><td>254</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=118
+layer=API method=POST path=/session status=200 ms=105
+layer=API method=GET path=/accounts/9223372036854775807 status=404 ms=9</pre></details></td></tr><tr><td>SB-API-007</td><td>Insufficient funds preserve both account balances</td><td class=Passed>Passed</td><td>646</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=137
+layer=API method=POST path=/session status=200 ms=107
+layer=API method=POST path=/customers status=201 ms=103
+layer=API method=POST path=/session status=200 ms=114
+layer=API method=POST path=/accounts status=201 ms=6
+layer=API method=POST path=/accounts status=201 ms=7
+layer=API method=POST path=/accounts/225/deposits status=201 ms=16
+layer=API method=POST path=/accounts/226/deposits status=201 ms=7
+layer=API method=POST path=/transfers status=422 ms=1
+layer=API method=GET path=/accounts/225 status=200 ms=7
+layer=API method=GET path=/accounts/226 status=200 ms=15</pre></details></td></tr><tr><td>SB-API-008</td><td>Another customer cannot read or debit an account</td><td class=Passed>Passed</td><td>593</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=117
+layer=API method=POST path=/session status=200 ms=105
+layer=API method=POST path=/customers status=201 ms=113
+layer=API method=POST path=/session status=200 ms=113
+layer=API method=POST path=/accounts status=201 ms=0
+layer=API method=POST path=/accounts status=201 ms=16
+layer=API method=POST path=/accounts/227/deposits status=201 ms=10
+layer=API method=POST path=/accounts/229/deposits status=201 ms=24
+layer=API method=GET path=/accounts/227 status=404 ms=5
+layer=API method=GET path=/accounts/227/transactions status=404 ms=7
+layer=API method=POST path=/transfers status=404 ms=8
+layer=API method=GET path=/accounts/227 status=200 ms=0</pre></details></td></tr><tr><td>SB-DB-001</td><td>Customer and account persistence</td><td class=Passed>Passed</td><td>788</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=108
+layer=API method=POST path=/session status=200 ms=112
+layer=API method=POST path=/accounts status=201 ms=1
+layer=JDBC query=customer by ID rows=1
+layer=JDBC query=account owner rows=1
+layer=JDBC query=account balance rows=1</pre></details></td></tr><tr><td>SB-DB-002</td><td>Ledger, reference uniqueness, and rollback</td><td class=Passed>Passed</td><td>700</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=109
+layer=API method=POST path=/session status=200 ms=115
+layer=API method=POST path=/customers status=201 ms=117
+layer=API method=POST path=/session status=200 ms=110
+layer=API method=POST path=/accounts status=201 ms=7
+layer=API method=POST path=/accounts status=201 ms=8
+layer=API method=POST path=/accounts/232/deposits status=201 ms=16
+layer=API method=POST path=/accounts/233/deposits status=201 ms=6
+layer=API method=POST path=/transfers status=201 ms=10
+layer=API method=POST path=/transfers status=409 ms=8
+layer=API method=POST path=/transfers status=422 ms=7
+layer=JDBC query=transaction reference count rows=1
+layer=JDBC query=transaction request count rows=1
+layer=JDBC query=ledger entries by reference rows=2
+layer=JDBC query=account balance rows=1
+layer=JDBC query=account balance rows=1</pre></details></td></tr><tr><td>SB-INT-001</td><td>Real transfer reconciles across UI, API and JDBC</td><td class=Passed>Passed</td><td>4970</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=103
+layer=API method=POST path=/session status=200 ms=114
+layer=API method=POST path=/customers status=201 ms=99
+layer=API method=POST path=/session status=200 ms=100
+layer=API method=POST path=/accounts status=201 ms=0
+layer=API method=POST path=/accounts status=201 ms=16
+layer=API method=POST path=/accounts/234/deposits status=201 ms=0
+layer=API method=POST path=/accounts/235/deposits status=201 ms=21
+layer=API method=GET path=/accounts/234 status=200 ms=0
+layer=API method=GET path=/accounts/235 status=200 ms=8
+layer=API method=GET path=/accounts/234 status=200 ms=6
+layer=API method=GET path=/accounts/235 status=200 ms=2
+layer=API method=GET path=/accounts/234/transactions/307474f9-8098-479d-a828-4463e91b62ed status=200 ms=0
+layer=API method=GET path=/accounts/235/transactions/307474f9-8098-479d-a828-4463e91b62ed status=200 ms=7
+layer=JDBC query=account balance rows=1
+layer=JDBC query=account balance rows=1
+layer=JDBC query=ledger entries by reference rows=2</pre></details></td></tr><tr><td>SB-INT-002</td><td>Controlled mismatch is detected without altering records</td><td class=Passed>Passed</td><td>0</td><td></td></tr><tr><td>SB-UI-001</td><td>Valid login</td><td class=Passed>Passed</td><td>3167</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=133
+layer=API method=POST path=/session status=200 ms=134</pre></details></td></tr><tr><td>SB-UI-002</td><td>Unregistered email</td><td class=Passed>Passed</td><td>1525</td><td></td></tr><tr><td>SB-UI-003</td><td>Incorrect password</td><td class=Passed>Passed</td><td>3195</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=138
+layer=API method=POST path=/session status=200 ms=165</pre></details></td></tr><tr><td>SB-UI-004</td><td>Empty login credentials</td><td class=Passed>Passed</td><td>1182</td><td></td></tr><tr><td>SB-UI-005</td><td>Sign out invalidates entry to dashboard</td><td class=Passed>Passed</td><td>3088</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=166
+layer=API method=POST path=/session status=200 ms=118</pre></details></td></tr><tr><td>SB-UI-006</td><td>Anonymous navigation to a protected account</td><td class=Passed>Passed</td><td>1490</td><td></td></tr><tr><td>SB-UI-007</td><td>Customer registration</td><td class=Passed>Passed</td><td>3958</td><td></td></tr><tr><td>SB-UI-008</td><td>Duplicate email registration</td><td class=Passed>Passed</td><td>2546</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=111
+layer=API method=POST path=/session status=200 ms=111</pre></details></td></tr><tr><td>SB-UI-009</td><td>Registration requires a name</td><td class=Passed>Passed</td><td>2047</td><td></td></tr><tr><td>SB-UI-010</td><td>Invalid customer email format</td><td class=Passed>Passed</td><td>2241</td><td></td></tr><tr><td>SB-UI-011</td><td>Password below minimum length</td><td class=Passed>Passed</td><td>2007</td><td></td></tr><tr><td>SB-UI-012</td><td>Create savings account</td><td class=Passed>Passed</td><td>2790</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=100
+layer=API method=POST path=/session status=200 ms=89</pre></details></td></tr><tr><td>SB-UI-013</td><td>Create current account</td><td class=Passed>Passed</td><td>2829</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=113
+layer=API method=POST path=/session status=200 ms=87</pre></details></td></tr><tr><td>SB-UI-014</td><td>Account details display correct account number and type</td><td class=Passed>Passed</td><td>4757</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=356
+layer=API method=POST path=/session status=200 ms=96
+layer=API method=POST path=/accounts status=201 ms=29</pre></details></td></tr><tr><td>SB-UI-015</td><td>New account starts at zero</td><td class=Passed>Passed</td><td>2074</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=105
+layer=API method=POST path=/session status=200 ms=95
+layer=API method=POST path=/accounts status=201 ms=7</pre></details></td></tr><tr><td>SB-UI-016</td><td>Account details show owner and deny another customer&#39;s account</td><td class=Passed>Passed</td><td>4789</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=356
+layer=API method=POST path=/session status=200 ms=96
+layer=API method=POST path=/customers status=201 ms=91
+layer=API method=POST path=/session status=200 ms=88
+layer=API method=POST path=/accounts status=201 ms=15
+layer=API method=POST path=/accounts status=201 ms=14
+layer=API method=POST path=/accounts/196/deposits status=201 ms=15
+layer=API method=POST path=/accounts/199/deposits status=201 ms=10</pre></details></td></tr><tr><td>SB-UI-017</td><td>Fund transfer updates sender balance</td><td class=Passed>Passed</td><td>3914</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=129
+layer=API method=POST path=/session status=200 ms=127
+layer=API method=POST path=/customers status=201 ms=122
+layer=API method=POST path=/session status=200 ms=115
+layer=API method=POST path=/accounts status=201 ms=14
+layer=API method=POST path=/accounts status=201 ms=18
+layer=API method=POST path=/accounts/218/deposits status=201 ms=24
+layer=API method=POST path=/accounts/219/deposits status=201 ms=23</pre></details></td></tr><tr><td>SB-UI-018</td><td>Insufficient funds rejected</td><td class=Passed>Passed</td><td>3964</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=93
+layer=API method=POST path=/session status=200 ms=89
+layer=API method=POST path=/customers status=201 ms=115
+layer=API method=POST path=/session status=200 ms=87
+layer=API method=POST path=/accounts status=201 ms=13
+layer=API method=POST path=/accounts status=201 ms=8
+layer=API method=POST path=/accounts/212/deposits status=201 ms=12
+layer=API method=POST path=/accounts/213/deposits status=201 ms=12
+layer=API method=GET path=/accounts/212 status=200 ms=18
+layer=API method=GET path=/accounts/213 status=200 ms=7</pre></details></td></tr><tr><td>SB-UI-019</td><td>Zero amount rejected</td><td class=Passed>Passed</td><td>3737</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=207
+layer=API method=POST path=/session status=200 ms=164
+layer=API method=POST path=/customers status=201 ms=138
+layer=API method=POST path=/session status=200 ms=152
+layer=API method=POST path=/accounts status=201 ms=27
+layer=API method=POST path=/accounts status=201 ms=15
+layer=API method=POST path=/accounts/222/deposits status=201 ms=20
+layer=API method=POST path=/accounts/223/deposits status=201 ms=20
+layer=API method=GET path=/accounts/222 status=200 ms=3
+layer=API method=GET path=/accounts/223 status=200 ms=4</pre></details></td></tr><tr><td>SB-UI-020</td><td>Negative amount rejected</td><td class=Passed>Passed</td><td>4188</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=122
+layer=API method=POST path=/session status=200 ms=120
+layer=API method=POST path=/customers status=201 ms=143
+layer=API method=POST path=/session status=200 ms=158
+layer=API method=POST path=/accounts status=201 ms=14
+layer=API method=POST path=/accounts status=201 ms=8
+layer=API method=POST path=/accounts/214/deposits status=201 ms=21
+layer=API method=POST path=/accounts/215/deposits status=201 ms=32
+layer=API method=GET path=/accounts/214 status=200 ms=4
+layer=API method=GET path=/accounts/215 status=200 ms=8</pre></details></td></tr><tr><td>SB-UI-021</td><td>Unknown destination account rejected</td><td class=Passed>Passed</td><td>3945</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=123
+layer=API method=POST path=/session status=200 ms=120
+layer=API method=POST path=/customers status=201 ms=150
+layer=API method=POST path=/session status=200 ms=135
+layer=API method=POST path=/accounts status=201 ms=47
+layer=API method=POST path=/accounts status=201 ms=13
+layer=API method=POST path=/accounts/220/deposits status=201 ms=17
+layer=API method=POST path=/accounts/221/deposits status=201 ms=19
+layer=API method=GET path=/accounts/220 status=200 ms=6
+layer=API method=GET path=/accounts/221 status=200 ms=6</pre></details></td></tr><tr><td>SB-UI-022</td><td>Transfer to source account rejected</td><td class=Passed>Passed</td><td>4121</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=138
+layer=API method=POST path=/session status=200 ms=142
+layer=API method=POST path=/customers status=201 ms=171
+layer=API method=POST path=/session status=200 ms=155
+layer=API method=POST path=/accounts status=201 ms=15
+layer=API method=POST path=/accounts status=201 ms=15
+layer=API method=POST path=/accounts/216/deposits status=201 ms=17
+layer=API method=POST path=/accounts/217/deposits status=201 ms=21
+layer=API method=GET path=/accounts/216 status=200 ms=7
+layer=API method=GET path=/accounts/217 status=200 ms=8</pre></details></td></tr><tr><td>SB-UI-023</td><td>Transfer exactly the available balance</td><td class=Passed>Passed</td><td>2821</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=114
+layer=API method=POST path=/session status=200 ms=98
+layer=API method=POST path=/customers status=201 ms=105
+layer=API method=POST path=/session status=200 ms=95
+layer=API method=POST path=/accounts status=201 ms=13
+layer=API method=POST path=/accounts status=201 ms=19
+layer=API method=POST path=/accounts/209/deposits status=201 ms=15
+layer=API method=POST path=/accounts/210/deposits status=201 ms=16</pre></details></td></tr><tr><td>SB-UI-024</td><td>Decimal transfer preserves cents</td><td class=Passed>Passed</td><td>3889</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=120
+layer=API method=POST path=/session status=200 ms=97
+layer=API method=POST path=/customers status=201 ms=97
+layer=API method=POST path=/session status=200 ms=91
+layer=API method=POST path=/accounts status=201 ms=10
+layer=API method=POST path=/accounts status=201 ms=17
+layer=API method=POST path=/accounts/203/deposits status=201 ms=11
+layer=API method=POST path=/accounts/205/deposits status=201 ms=12</pre></details></td></tr><tr><td>SB-UI-025</td><td>Repeated submission does not debit twice</td><td class=Passed>Passed</td><td>3253</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=89
+layer=API method=POST path=/session status=200 ms=89
+layer=API method=POST path=/customers status=201 ms=120
+layer=API method=POST path=/session status=200 ms=87
+layer=API method=POST path=/accounts status=201 ms=6
+layer=API method=POST path=/accounts status=201 ms=8
+layer=API method=POST path=/accounts/207/deposits status=201 ms=13
+layer=API method=POST path=/accounts/208/deposits status=201 ms=15</pre></details></td></tr><tr><td>SB-UI-026</td><td>Transfer confirmation shows completed status and reference</td><td class=Passed>Passed</td><td>5767</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=356
+layer=API method=POST path=/session status=200 ms=96
+layer=API method=POST path=/customers status=201 ms=94
+layer=API method=POST path=/session status=200 ms=88
+layer=API method=POST path=/accounts status=201 ms=15
+layer=API method=POST path=/accounts status=201 ms=14
+layer=API method=POST path=/accounts/197/deposits status=201 ms=15
+layer=API method=POST path=/accounts/198/deposits status=201 ms=10</pre></details></td></tr><tr><td>SB-UI-027</td><td>Debit history shows reference, amount, status and updated balance</td><td class=Passed>Passed</td><td>4174</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=122
+layer=API method=POST path=/session status=200 ms=97
+layer=API method=POST path=/customers status=201 ms=98
+layer=API method=POST path=/session status=200 ms=91
+layer=API method=POST path=/accounts status=201 ms=16
+layer=API method=POST path=/accounts status=201 ms=9
+layer=API method=POST path=/accounts/204/deposits status=201 ms=15
+layer=API method=POST path=/accounts/206/deposits status=201 ms=17</pre></details></td></tr><tr><td>SB-UI-028</td><td>Deposit shows a completed credit and updated balance</td><td class=Passed>Passed</td><td>2315</td><td><details><summary>Execution log</summary><pre>layer=API method=POST path=/customers status=201 ms=109
+layer=API method=POST path=/session status=200 ms=96
+layer=API method=POST path=/accounts status=201 ms=12</pre></details></td></tr></tbody></table></div></section><section><h2>Transaction reconciliation</h2><details open><summary>SB-INT-001 · 307474f9-8098-479d-a828-4463e91b62ed · Reconciled</summary><div class=table><table><thead><tr><th>Layer</th><th>Rule</th><th>Expected</th><th>Actual</th><th>Difference</th><th>Outcome</th></tr></thead><tbody><tr><td>UI</td><td>Layer observations</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Sender balance</td><td>7999.85</td><td>7999.85</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Receiver balance</td><td>2005.15</td><td>2005.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Combined balance</td><td>10005.00</td><td>10005.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Ledger entry count</td><td>2</td><td>2</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT amount</td><td>2000.15</td><td>2000.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT reference</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td></td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT amount</td><td>2000.15</td><td>2000.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT reference</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td></td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Layer observations</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Sender balance</td><td>7999.85</td><td>7999.85</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Receiver balance</td><td>2005.15</td><td>2005.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Combined balance</td><td>10005.00</td><td>10005.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Ledger entry count</td><td>2</td><td>2</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT amount</td><td>2000.15</td><td>2000.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT reference</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT amount</td><td>2000.15</td><td>2000.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT reference</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Layer observations</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Sender balance</td><td>7999.85</td><td>7999.85</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Receiver balance</td><td>2005.15</td><td>2005.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Combined balance</td><td>10005.00</td><td>10005.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Ledger entry count</td><td>2</td><td>2</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT amount</td><td>2000.15</td><td>2000.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT reference</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT amount</td><td>2000.15</td><td>2000.15</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT reference</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td>307474f9-8098-479d-a828-4463e91b62ed</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr></tbody></table></div></details><details open><summary>SB-INT-002 · controlled-observation · Controlled mismatch</summary><div class=table><table><thead><tr><th>Layer</th><th>Rule</th><th>Expected</th><th>Actual</th><th>Difference</th><th>Outcome</th></tr></thead><tbody><tr><td>UI</td><td>Layer observations</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Sender balance</td><td>8.00</td><td>8.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Receiver balance</td><td>7.00</td><td>7.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Combined balance</td><td>15.00</td><td>15.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>Ledger entry count</td><td>2</td><td>2</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT amount</td><td>2.00</td><td>2.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT reference</td><td>controlled-observation</td><td>controlled-observation</td><td></td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>DEBIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT amount</td><td>2.00</td><td>2.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT reference</td><td>controlled-observation</td><td>controlled-observation</td><td></td><td class=Passed>Matched</td></tr><tr><td>UI</td><td>CREDIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Layer observations</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Sender balance</td><td>8.00</td><td>8.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Receiver balance</td><td>7.00</td><td>7.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Combined balance</td><td>15.00</td><td>15.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>Ledger entry count</td><td>2</td><td>2</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT amount</td><td>2.00</td><td>2.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT reference</td><td>controlled-observation</td><td>controlled-observation</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>DEBIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT amount</td><td>2.00</td><td>2.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT reference</td><td>controlled-observation</td><td>controlled-observation</td><td></td><td class=Passed>Matched</td></tr><tr><td>API</td><td>CREDIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Layer observations</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Sender balance</td><td>8.00</td><td>8.01</td><td>0.01</td><td class=Failed>Sender balance differs from expected value</td></tr><tr><td>JDBC</td><td>Receiver balance</td><td>7.00</td><td>7.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>Combined balance</td><td>15.00</td><td>15.01</td><td>0.01</td><td class=Failed>Combined balance differs from expected value</td></tr><tr><td>JDBC</td><td>Ledger entry count</td><td>2</td><td>2</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT amount</td><td>2.00</td><td>2.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT reference</td><td>controlled-observation</td><td>controlled-observation</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>DEBIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT count</td><td>1</td><td>1</td><td>0</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT amount</td><td>2.00</td><td>2.00</td><td>0.00</td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT reference</td><td>controlled-observation</td><td>controlled-observation</td><td></td><td class=Passed>Matched</td></tr><tr><td>JDBC</td><td>CREDIT status</td><td>COMPLETED</td><td>COMPLETED</td><td></td><td class=Passed>Matched</td></tr></tbody></table></div></details></section></main></body></html>
