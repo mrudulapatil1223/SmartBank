@@ -1,0 +1,7 @@
+.git
+.env
+.env.*
+**/target
+.m2-local
+.local
+docs

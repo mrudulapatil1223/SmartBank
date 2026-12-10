@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SmartBank sanity" parallel="methods" thread-count="3" verbose="1">
+  <listeners><listener class-name="io.smartbank.automation.listeners.ExecutionListener"/></listeners>
+  <test name="sanity">
+    <groups><run><include name="sanity"/></run></groups>
+    <classes>
+      <class name="io.smartbank.automation.tests.ui.BankUiTest"/>
+      <class name="io.smartbank.automation.tests.api.BankApiTest"/>
+      <class name="io.smartbank.automation.tests.database.BankDatabaseTest"/>
+      <class name="io.smartbank.automation.tests.integration.ReconciliationTest"/>
+    </classes>
+  </test>
+</suite>

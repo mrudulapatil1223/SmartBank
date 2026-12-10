@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SmartBank smoke" parallel="methods" thread-count="3" verbose="1">
+  <listeners><listener class-name="io.smartbank.automation.listeners.ExecutionListener"/></listeners>
+  <test name="smoke">
+    <groups><run><include name="smoke"/></run></groups>
+    <classes>
+      <class name="io.smartbank.automation.tests.ui.BankUiTest"/>
+      <class name="io.smartbank.automation.tests.api.BankApiTest"/>
+    </classes>
+  </test>
+</suite>

@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SmartBank database" parallel="methods" thread-count="3" verbose="1">
+  <listeners><listener class-name="io.smartbank.automation.listeners.ExecutionListener"/></listeners>
+  <test name="database">
+    <classes>
+      <class name="io.smartbank.automation.tests.database.BankDatabaseTest"/>
+    </classes>
+  </test>
+</suite>

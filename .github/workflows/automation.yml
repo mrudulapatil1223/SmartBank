@@ -1,0 +1,45 @@
+name: SmartBank automation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      DB_NAME: smartbank
+      DB_USER: smartbank
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Generate ephemeral database passwords
+        shell: bash
+        run: |
+          for name in DB_PASSWORD DB_ROOT_PASSWORD; do
+            password=$(openssl rand -hex 24)
+            echo "::add-mask::$password"
+            echo "$name=$password" >> "$GITHUB_ENV"
+          done
+      - name: Start and wait for the application and database
+        run: docker compose up --build --wait
+      - name: Verify application health
+        run: curl --fail --silent http://127.0.0.1:8080/actuator/health
+      - name: Run headless regression
+        run: mvn -B -ntp -pl automation-framework "-Dsuite=regression" "-Dheadless=true" test
+      - name: Upload execution artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smartbank-execution
+          path: |
+            automation-framework/target/execution-reports/
+      - name: Stop services
+        if: always()
+        run: docker compose down -v
