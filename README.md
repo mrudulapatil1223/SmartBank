@@ -96,3 +96,5 @@ Before publishing, scan the files and Git history for secrets and inspect the ev
 See the [architecture](docs/ARCHITECTURE.md), [scenario catalog](docs/TEST_SCENARIOS.md), and [execution guide](docs/EXECUTION_GUIDE.md).
 
 Copyright © 2026 Mrudula Patil. All rights reserved.
+
+[![CI status](https://github.com/mrudulapatil1223/SmartBank/actions/workflows/automation.yml/badge.svg?branch=main)](https://github.com/mrudulapatil1223/SmartBank/actions/workflows/automation.yml)
